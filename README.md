@@ -110,3 +110,13 @@ jupyter notebook LSTM_Weather_Prediction.ipynb
 * Deployment as a web-based application
 
 ---
+
+---
+
+## Evaluation and reproducibility notes
+
+Forecasting results depend on the target variable, forecast horizon, observation cadence, and chronological split. For time-series evaluation, split by time rather than randomly shuffling rows; fit scalers and other preprocessing steps on the training period only, then apply the fitted transforms to validation and test periods. Build each input window using observations available at prediction time so future information cannot leak into the features.
+
+The notebook reports its own experiment results; do not treat an R² value as a general guarantee across locations, seasons, variables, or forecast horizons. A useful reproducibility record should state the exact target, units, lookback window, forecast horizon, split dates, baseline, and test metrics. Compare against persistence or seasonal-naive baselines before concluding that an LSTM adds value.
+
+This repository documents the notebook implementation. It should not be described as a production forecasting service unless a separately deployed and monitored service is added.
