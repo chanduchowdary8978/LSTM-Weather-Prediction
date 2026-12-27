@@ -120,3 +120,30 @@ Forecasting results depend on the target variable, forecast horizon, observation
 The notebook reports its own experiment results; do not treat an R² value as a general guarantee across locations, seasons, variables, or forecast horizons. A useful reproducibility record should state the exact target, units, lookback window, forecast horizon, split dates, baseline, and test metrics. Compare against persistence or seasonal-naive baselines before concluding that an LSTM adds value.
 
 This repository documents the notebook implementation. It should not be described as a production forecasting service unless a separately deployed and monitored service is added.
+
+---
+
+## Visual workflow
+
+```mermaid
+flowchart TD
+    A([Historical weather observations]) --> B[Chronological data inspection]
+    B --> C[Clean and scale features]
+    C --> D[Create lookback sequences]
+    D --> E[LSTM sequence model]
+    E --> F[Train on earlier time period]
+    F --> G[Forecast later observations]
+    G --> H[Inverse-transform predictions]
+    H --> I[Compare actual vs predicted]
+    I --> J([MSE · RMSE · forecast plots])
+    classDef data fill:#e8f1ff,stroke:#356ac3,color:#142b4d
+    classDef prep fill:#f1eaff,stroke:#7952b3,color:#30204b
+    classDef model fill:#fff2d9,stroke:#b7791f,color:#4a3210
+    classDef output fill:#e6f5ed,stroke:#27835a,color:#153d2b
+    class A data
+    class B,C,D prep
+    class E,F,G model
+    class H,I,J output
+```
+
+Use chronological splits and past-only windows; random row splitting can leak future information into time-series evaluation.
